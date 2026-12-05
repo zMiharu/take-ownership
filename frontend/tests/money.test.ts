@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatMoney, displayShippingFee } from '../src/money';
-import { cartCount, cartSubtotal, filterProducts } from '../src/utils';
+import { cartCount, cartSubtotal, filterProducts, sortProducts } from '../src/utils';
 import type { Product } from '../src/types';
 
 describe('formatMoney', () => {
@@ -106,5 +106,34 @@ describe('cart math', () => {
         { price: 14_900_000, quantity: 2 },
       ]),
     ).toBe(29_990_000);
+  });
+});
+
+describe('sortProducts', () => {
+  it('sorts by price ascending', () => {
+    const ids = sortProducts(products, 'price-asc').map((p) => p.id);
+    expect(ids).toEqual(['d09', 'd04', 'd01']);
+  });
+
+  it('sorts by price descending', () => {
+    const ids = sortProducts(products, 'price-desc').map((p) => p.id);
+    expect(ids).toEqual(['d01', 'd04', 'd09']);
+  });
+
+  it('sorts by battery descending, accessories last', () => {
+    const ids = sortProducts(products, 'battery-desc').map((p) => p.id);
+    // d01=92, d04=89, d09=null → goes last
+    expect(ids).toEqual(['d01', 'd04', 'd09']);
+  });
+
+  it('sorts by battery ascending, accessories last', () => {
+    const ids = sortProducts(products, 'battery-asc').map((p) => p.id);
+    // d04=89 < d01=92, d09=null → last
+    expect(ids).toEqual(['d04', 'd01', 'd09']);
+  });
+
+  it('leaves order unchanged when sort is empty', () => {
+    const ids = sortProducts(products, '').map((p) => p.id);
+    expect(ids).toEqual(['d01', 'd04', 'd09']);
   });
 });

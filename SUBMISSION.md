@@ -51,3 +51,6 @@ The e2e test starts the app itself and runs in installed Google Chrome.
   filters, cart math.
 - `e2e/place-order.spec.ts` - Playwright: the full purchase flow.
 - Test databases are separate from the real data (`TAKE_OWNERSHIP_DB`).
+## Team members
+- Lê Văn Minh
+- Lê Hoàng Bách

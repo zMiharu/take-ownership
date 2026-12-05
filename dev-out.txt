@@ -1,0 +1,99 @@
+
+> take-ownership@1.0.0 dev
+> concurrently -n backend,frontend -c blue,green "npm run dev:backend" "npm run dev:frontend"
+
+[backend] 
+[backend] > take-ownership@1.0.0 dev:backend
+[backend] > cd backend && uv run uvicorn app.main:app --reload --port 8000
+[backend] 
+[frontend] 
+[frontend] > take-ownership@1.0.0 dev:frontend
+[frontend] > cd frontend && npx vite --port 5173
+[frontend] 
+[backend] INFO:     Will watch for changes in these directories: ['C:\\Users\\Admin\\Documents\\take-ownership\\backend']
+[backend] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[backend] INFO:     Started reloader process [9700] using WatchFiles
+[backend] INFO:     Started server process [23028]
+[backend] INFO:     Waiting for application startup.
+[backend] INFO:     Application startup complete.
+[frontend] 
+[frontend]   [32m[1mVITE[22m v6.4.6[39m  [2mready in [0m[1m395[22m[2m[0m ms[22m
+[frontend] 
+[frontend]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[frontend] [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[backend] INFO:     127.0.0.1:51895 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51896 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51901 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51903 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51915 - "GET /seed/images/macbook-air-m1.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51916 - "GET /seed/images/thinkpad-t14.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51918 - "GET /seed/images/dell-xps-13.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51920 - "GET /seed/images/pixel-6.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51919 - "GET /seed/images/iphone-13-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51921 - "GET /seed/images/fairphone-4.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51927 - "GET /seed/images/ipad-9th-generation.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51932 - "GET /seed/images/usb-c-charger-20w.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51931 - "GET /seed/images/galaxy-tab-s8-ultra.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51933 - "GET /seed/images/airpods-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51943 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:51945 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59199 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59202 - "GET /api/images HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59201 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59206 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59209 - "GET /api/images HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59210 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59224 - "GET /api/orders HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59226 - "GET /api/orders HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59231 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59233 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59236 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:59238 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[frontend] [2m10:56:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.html[22m
+[backend] INFO:     127.0.0.1:53471 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53472 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53475 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53476 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53482 - "GET /seed/images/macbook-air-m1.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53484 - "GET /seed/images/thinkpad-t14.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53490 - "GET /seed/images/pixel-6.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53494 - "GET /seed/images/fairphone-4.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53491 - "GET /seed/images/dell-xps-13.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53492 - "GET /seed/images/iphone-13-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53496 - "GET /seed/images/ipad-9th-generation.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53506 - "GET /seed/images/galaxy-tab-s8-ultra.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53509 - "GET /seed/images/usb-c-charger-20w.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53511 - "GET /seed/images/airpods-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53518 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:53520 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62170 - "GET /api/images HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62168 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62169 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62173 - "GET /api/images HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62174 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62177 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62207 - "GET /api/orders HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62209 - "GET /api/orders HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62221 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62222 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62224 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:62226 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63597 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63599 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63602 - "GET /api/products HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63603 - "GET /api/categories-grades HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63612 - "GET /seed/images/macbook-air-m1.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63622 - "GET /seed/images/thinkpad-t14.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63623 - "GET /seed/images/dell-xps-13.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63624 - "GET /seed/images/iphone-13-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63625 - "GET /seed/images/pixel-6.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63628 - "GET /seed/images/fairphone-4.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63629 - "GET /seed/images/ipad-9th-generation.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63638 - "GET /seed/images/airpods-pro.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63636 - "GET /seed/images/galaxy-tab-s8-ultra.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63637 - "GET /seed/images/usb-c-charger-20w.jpg HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63651 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[backend] INFO:     127.0.0.1:63653 - "GET /api/products/d01 HTTP/1.1" 200 OK
+[frontend] [2m11:01:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Cart.tsx, /src/pages/Home.tsx, /src/pages/Checkout.tsx[22m
+[frontend] [2m11:01:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Home.tsx[22m
+[frontend] [2m11:02:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Cart.tsx, /src/pages/Home.tsx, /src/pages/Checkout.tsx[22m

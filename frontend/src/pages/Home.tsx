@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { api, categoriesGrades } from '../api';
+import { api } from '../api';
 import type { Product } from '../types';
-import { filterProducts } from '../utils';
+import { filterProducts, sortProducts, type SortKey } from '../utils';
 import ProductCard from '../components/ProductCard';
 
 const gradeCodes = ['A', 'B', 'C', 'Parts'];
@@ -12,6 +12,7 @@ export default function Home() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [grade, setGrade] = useState('');
+  const [sort, setSort] = useState<SortKey>('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function Home() {
       .catch(() => undefined);
   }, []);
 
-  const visible = filterProducts(products, search, category, grade);
+  const visible = sortProducts(filterProducts(products, search, category, grade), sort);
 
   if (error) return <p className="form-error">{error}</p>;
 
@@ -65,6 +66,18 @@ export default function Home() {
               Grade {g}
             </option>
           ))}
+        </select>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as SortKey)}
+          aria-label="Sắp xếp"
+          data-testid="sort-select"
+        >
+          <option value="">Mặc định</option>
+          <option value="price-asc">Giá tăng dần</option>
+          <option value="price-desc">Giá giảm dần</option>
+          <option value="battery-desc">Pin cao nhất</option>
+          <option value="battery-asc">Pin thấp nhất</option>
         </select>
       </div>
       {visible.length === 0 ? (
